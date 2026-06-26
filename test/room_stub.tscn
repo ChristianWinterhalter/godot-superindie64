@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+; Minimal scriptless Room stub used by the SceneManager room-transition example
+; tests (task 16.3). A bare Node2D is enough to exercise the load/instantiate +
+; Player-positioning path of transition_to_room without pulling in any gameplay
+; or autoload dependencies, and without tripping the res://-only safe loader's
+; missing-path push_error (the scene exists at a valid res:// path).
+[node name="RoomStub" type="Node2D"]

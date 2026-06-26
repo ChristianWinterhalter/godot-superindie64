@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="1" tests="61" >
+  <testsuite name="test/unit/test_audio_manager.gd" tests="9" failures="0" skipped="0" time="0.010705" >
+      <testcase name="test_play_sfx_emits_exactly_one_sfx_per_event" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.001936" >
+      </testcase>
+      <testcase name="test_each_gameplay_event_plays_exactly_one_sfx" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.002134" >
+      </testcase>
+      <testcase name="test_repeated_event_plays_one_sfx_each_time" assertions="1" status="pass" classname="test/unit/test_audio_manager.gd" time="0.001393" >
+      </testcase>
+      <testcase name="test_room_entry_begins_associated_track" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.001088" >
+      </testcase>
+      <testcase name="test_room_with_no_track_stops_music" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.000683" >
+      </testcase>
+      <testcase name="test_stop_music_emits_music_stopped" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.000699" >
+      </testcase>
+      <testcase name="test_play_room_music_same_track_is_noop" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.000689" >
+      </testcase>
+      <testcase name="test_request_transition_to_current_track_is_noop" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.000665" >
+      </testcase>
+      <testcase name="test_transition_to_distinct_track_starts_new_track" assertions="2" status="pass" classname="test/unit/test_audio_manager.gd" time="0.001418" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_audio_manager_property.gd" tests="2" failures="0" skipped="0" time="0.005671" >
+      <testcase name="test_cross_fade_endpoints_and_bounds" assertions="1" status="pass" classname="test/unit/test_audio_manager_property.gd" time="0.003047" >
+      </testcase>
+      <testcase name="test_stem_fade_isolation" assertions="1" status="pass" classname="test/unit/test_audio_manager_property.gd" time="0.002624" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_camera_system_property.gd" tests="4" failures="0" skipped="0" time="0.005544" >
+      <testcase name="test_screenshake_bounds_and_settling" assertions="1" status="pass" classname="test/unit/test_camera_system_property.gd" time="0.0006" >
+      </testcase>
+      <testcase name="test_camera_follow_lag_bound" assertions="1" status="pass" classname="test/unit/test_camera_system_property.gd" time="0.002617" >
+      </testcase>
+      <testcase name="test_camera_convergence_when_stationary" assertions="1" status="pass" classname="test/unit/test_camera_system_property.gd" time="0.001736" >
+      </testcase>
+      <testcase name="test_screenshake_parameter_clamping" assertions="1" status="pass" classname="test/unit/test_camera_system_property.gd" time="0.000591" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_dialogue_property.gd" tests="4" failures="0" skipped="0" time="0.092992" >
+      <testcase name="test_dialogue_round_trip" assertions="1" status="pass" classname="test/unit/test_dialogue_property.gd" time="0.021259" >
+      </testcase>
+      <testcase name="test_dialogue_validation_by_field_bounds" assertions="1" status="pass" classname="test/unit/test_dialogue_property.gd" time="0.003251" >
+      </testcase>
+      <testcase name="test_portrait_fallback_property" assertions="1" status="pass" classname="test/unit/test_dialogue_property.gd" time="0.001185" >
+      </testcase>
+      <testcase name="test_dialogue_parse_failure_isolation" assertions="1" status="pass" classname="test/unit/test_dialogue_property.gd" time="0.067297" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_game_state_property.gd" tests="4" failures="1" skipped="0" time="0.32199" >
+      <testcase name="test_respawn_resets_velocity_and_restores_input" assertions="1" status="pass" classname="test/unit/test_game_state_property.gd" time="0.000706" >
+      </testcase>
+      <testcase name="test_single_death_per_processing_window" assertions="1" status="pass" classname="test/unit/test_game_state_property.gd" time="0.001302" >
+      </testcase>
+      <testcase name="test_collectible_idempotence" assertions="1" status="pass" classname="test/unit/test_game_state_property.gd" time="0.004204" >
+      </testcase>
+      <testcase name="test_collectible_persists_across_session_events" assertions="2" status="fail" classname="test/unit/test_game_state_property.gd" time="0.315778" >
+      <failure message="failed"><![CDATA[Unexpected Errors:
+      [1] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [2] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [3] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [4] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [5] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [6] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [7] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [8] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [9] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [10] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [11] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [12] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [13] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [14] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [15] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [16] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [17] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [18] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [19] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [20] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [21] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [22] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [23] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [24] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [25] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [26] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [27] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [28] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [29] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [30] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [31] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [32] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [33] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [34] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [35] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [36] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [37] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [38] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [39] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [40] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [41] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [42] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [43] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [44] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [45] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [46] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [47] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [48] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [49] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [50] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [51] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [52] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [53] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [54] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [55] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [56] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [57] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [58] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [59] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [60] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [61] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [62] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [63] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [64] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [65] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [66] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [67] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [68] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [69] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [70] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [71] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [72] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [73] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [74] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [75] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [76] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [77] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [78] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [79] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [80] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [81] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [82] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [83] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [84] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [85] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [86] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [87] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [88] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [89] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [90] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [91] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [92] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [93] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [94] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [95] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [96] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [97] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [98] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [99] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [100] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [101] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [102] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [103] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [104] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [105] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [106] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [107] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [108] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [109] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [110] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [111] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [112] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [113] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [114] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [115] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [116] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [117] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [118] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [119] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [120] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [121] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [122] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [123] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [124] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [125] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [126] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [127] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [128] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [129] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [130] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [131] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [132] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [133] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [134] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [135] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [136] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [137] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [138] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [139] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [140] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [141] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [142] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [143] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [144] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [145] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [146] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [147] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [148] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [149] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [150] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [151] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [152] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [153] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [154] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [155] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [156] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [157] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [158] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [159] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [160] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [161] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [162] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [163] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [164] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [165] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [166] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [167] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [168] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [169] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [170] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [171] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [172] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [173] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [174] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [175] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [176] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [177] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [178] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [179] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [180] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [181] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [182] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [183] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [184] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [185] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [186] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [187] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [188] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [189] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [190] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [191] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [192] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [193] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [194] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [195] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [196] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [197] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [198] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [199] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [200] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [201] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [202] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [203] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [204] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [205] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [206] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [207] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [208] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [209] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [210] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [211] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [212] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [213] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [214] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [215] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [216] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [217] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [218] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [219] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [220] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [221] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [222] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [223] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [224] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [225] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [226] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [227] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [228] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [229] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [230] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [231] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [232] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [233] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [234] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [235] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [236] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [237] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [238] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [239] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [240] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [241] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [242] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [243] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [244] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [245] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [246] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [247] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [248] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [249] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [250] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [251] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [252] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [253] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [254] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [255] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [256] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [257] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [258] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [259] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [260] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [261] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [262] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [263] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [264] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [265] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [266] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [267] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [268] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [269] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [270] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [271] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [272] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [273] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [274] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [275] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [276] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [277] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [278] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [279] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [280] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [281] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [282] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [283] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [284] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [285] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [286] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [287] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [288] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [289] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [290] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [291] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [292] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [293] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [294] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [295] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [296] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [297] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [298] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [299] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [300] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [301] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [302] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [303] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [304] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [305] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [306] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [307] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [308] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [309] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [310] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [311] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [312] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [313] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [314] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [315] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [316] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [317] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [318] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [319] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [320] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [321] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [322] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [323] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [324] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [325] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [326] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [327] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [328] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [329] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [330] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [331] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [332] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [333] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [334] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [335] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [336] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [337] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [338] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [339] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [340] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [341] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [342] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [343] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [344] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [345] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [346] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [347] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [348] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [349] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [350] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [351] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [352] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [353] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [354] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [355] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [356] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [357] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [358] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [359] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [360] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [361] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [362] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [363] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [364] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [365] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [366] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [367] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [368] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [369] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [370] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [371] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [372] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [373] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [374] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [375] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [376] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [377] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [378] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [379] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [380] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [381] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [382] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [383] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [384] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [385] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [386] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [387] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [388] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [389] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [390] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [391] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [392] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [393] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [394] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [395] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [396] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [397] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [398] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [399] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+      [400] <push_error>play_sfx: no SFX registered for event 'collectible_pickup'
+            at line -1]]></failure></testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_grapple_system.gd" tests="4" failures="0" skipped="0" time="0.00366" >
+      <testcase name="test_second_grapple_action_releases_rope" assertions="5" status="pass" classname="test/unit/test_grapple_system.gd" time="0.000859" >
+      </testcase>
+      <testcase name="test_invalidation_by_group_removal_releases_within_one_frame" assertions="3" status="pass" classname="test/unit/test_grapple_system.gd" time="0.000984" >
+      </testcase>
+      <testcase name="test_invalidation_by_freeing_node_releases_within_one_frame" assertions="3" status="pass" classname="test/unit/test_grapple_system.gd" time="0.000853" >
+      </testcase>
+      <testcase name="test_attach_emits_hook_fire_before_attach_clunk" assertions="3" status="pass" classname="test/unit/test_grapple_system.gd" time="0.000964" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_grapple_system_property.gd" tests="2" failures="0" skipped="0" time="0.0029" >
+      <testcase name="test_grapple_point_selection_property" assertions="2" status="pass" classname="test/unit/test_grapple_system_property.gd" time="0.0024" >
+      </testcase>
+      <testcase name="test_pendulum_radius_equals_attachment_distance" assertions="1" status="pass" classname="test/unit/test_grapple_system_property.gd" time="0.0005" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_input_system_property.gd" tests="4" failures="0" skipped="0" time="0.005455" >
+      <testcase name="test_input_binding_completeness" assertions="1" status="pass" classname="test/unit/test_input_system_property.gd" time="0.000809" >
+      </testcase>
+      <testcase name="test_stick_deadzone" assertions="1" status="pass" classname="test/unit/test_input_system_property.gd" time="0.000672" >
+      </testcase>
+      <testcase name="test_touch_zone_partition" assertions="1" status="pass" classname="test/unit/test_input_system_property.gd" time="0.000763" >
+      </testcase>
+      <testcase name="test_tap_hold_classification_boundary" assertions="1" status="pass" classname="test/unit/test_input_system_property.gd" time="0.003211" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_interaction_system_property.gd" tests="2" failures="0" skipped="0" time="0.002115" >
+      <testcase name="test_interactable_selection_selects_exactly_one_nearest_in_range" assertions="1" status="pass" classname="test/unit/test_interaction_system_property.gd" time="0.001453" >
+      </testcase>
+      <testcase name="test_lever_toggle_involution" assertions="1" status="pass" classname="test/unit/test_interaction_system_property.gd" time="0.000662" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_player_property.gd" tests="3" failures="0" skipped="0" time="0.007125" >
+      <testcase name="test_charge_state_freezes_velocity" assertions="1" status="pass" classname="test/unit/test_player_property.gd" time="0.003418" >
+      </testcase>
+      <testcase name="test_horizontal_drag_decays_to_zero_without_sign_flip" assertions="1" status="pass" classname="test/unit/test_player_property.gd" time="0.001396" >
+      </testcase>
+      <testcase name="test_gravity_accumulation_and_terminal_velocity_clamp" assertions="1" status="pass" classname="test/unit/test_player_property.gd" time="0.002311" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_property_harness.gd" tests="9" failures="0" skipped="0" time="0.009014" >
+      <testcase name="test_for_all_passes_on_true_property" assertions="1" status="pass" classname="test/unit/test_property_harness.gd" time="0.000691" >
+      </testcase>
+      <testcase name="test_for_all_enforces_minimum_case_count" assertions="2" status="pass" classname="test/unit/test_property_harness.gd" time="0.00082" >
+      </testcase>
+      <testcase name="test_for_all_honors_larger_case_count" assertions="2" status="pass" classname="test/unit/test_property_harness.gd" time="0.001023" >
+      </testcase>
+      <testcase name="test_for_all_is_deterministic_for_fixed_seed" assertions="3" status="pass" classname="test/unit/test_property_harness.gd" time="0.003356" >
+      </testcase>
+      <testcase name="test_gen_int_range_bounds" assertions="1" status="pass" classname="test/unit/test_property_harness.gd" time="0.000878" >
+      </testcase>
+      <testcase name="test_gen_float_range_bounds" assertions="1" status="pass" classname="test/unit/test_property_harness.gd" time="0.000696" >
+      </testcase>
+      <testcase name="test_gen_one_of_membership" assertions="1" status="pass" classname="test/unit/test_property_harness.gd" time="0.000508" >
+      </testcase>
+      <testcase name="test_gen_array_of_size_bounds" assertions="1" status="pass" classname="test/unit/test_property_harness.gd" time="0.000536" >
+      </testcase>
+      <testcase name="test_for_all_supports_multiple_generators" assertions="1" status="pass" classname="test/unit/test_property_harness.gd" time="0.000506" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_render_system_property.gd" tests="2" failures="0" skipped="0" time="0.001905" >
+      <testcase name="test_viewport_layout_integrity" assertions="1" status="pass" classname="test/unit/test_render_system_property.gd" time="0.001149" >
+      </testcase>
+      <testcase name="test_viewport_layout_no_bars_on_matching_aspect" assertions="1" status="pass" classname="test/unit/test_render_system_property.gd" time="0.000756" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_settings_system.gd" tests="7" failures="0" skipped="0" time="0.026996" >
+      <testcase name="test_set_colorblind_enabled_true_toggles_state_and_emits" assertions="2" status="pass" classname="test/unit/test_settings_system.gd" time="0.002553" >
+      </testcase>
+      <testcase name="test_set_colorblind_enabled_false_toggles_state_and_emits" assertions="2" status="pass" classname="test/unit/test_settings_system.gd" time="0.005613" >
+      </testcase>
+      <testcase name="test_set_display_mode_fullscreen_updates_and_emits" assertions="2" status="pass" classname="test/unit/test_settings_system.gd" time="0.003768" >
+      </testcase>
+      <testcase name="test_set_display_mode_windowed_updates_and_emits" assertions="2" status="pass" classname="test/unit/test_settings_system.gd" time="0.003596" >
+      </testcase>
+      <testcase name="test_save_settings_success_returns_true_without_failure_signal" assertions="2" status="pass" classname="test/unit/test_settings_system.gd" time="0.002961" >
+      </testcase>
+      <testcase name="test_changed_value_retained_in_memory_independent_of_persist" assertions="2" status="pass" classname="test/unit/test_settings_system.gd" time="0.004551" >
+      </testcase>
+      <testcase name="test_persistence_failed_carries_descriptive_message_and_retains_value" assertions="3" status="pass" classname="test/unit/test_settings_system.gd" time="0.003954" >
+      </testcase>
+  </testsuite>
+  <testsuite name="test/unit/test_settings_system_property.gd" tests="5" failures="0" skipped="0" time="0.004204" >
+      <testcase name="test_haptics_should_fire_gating" assertions="1" status="pass" classname="test/unit/test_settings_system_property.gd" time="0.000527" >
+      </testcase>
+      <testcase name="test_settings_persistence_round_trip" assertions="1" status="pass" classname="test/unit/test_settings_system_property.gd" time="0.001433" >
+      </testcase>
+      <testcase name="test_from_dict_empty_yields_defaults" assertions="5" status="pass" classname="test/unit/test_settings_system_property.gd" time="0.000726" >
+      </testcase>
+      <testcase name="test_from_dict_partial_fills_defaults" assertions="5" status="pass" classname="test/unit/test_settings_system_property.gd" time="0.000423" >
+      </testcase>
+      <testcase name="test_property_37_volume_to_db_mapping" assertions="3" status="pass" classname="test/unit/test_settings_system_property.gd" time="0.001095" >
+      </testcase>
+  </testsuite>
+</testsuites>

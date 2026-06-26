@@ -1,0 +1,15 @@
+{
+	"dirs": [
+		"res://test/unit",
+		"res://test/integration",
+		"res://scripts",
+		"res://autoloads"
+	],
+	"include_subdirs": true,
+	"prefix": "test_",
+	"suffix": ".gd",
+	"should_exit": true,
+	"should_exit_on_success": true,
+	"log_level": 1,
+	"double_strategy": "include_native"
+}

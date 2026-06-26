@@ -1,0 +1,26 @@
+[
+  {
+    "id": "npc_intro_01",
+    "speaker": "Wren",
+    "portrait": "wren_neutral",
+    "text": "You made it across with that grapple. Most folks slip on the first swing.",
+    "pause": true,
+    "next": "npc_intro_02"
+  },
+  {
+    "id": "npc_intro_02",
+    "speaker": "Wren",
+    "portrait": "wren_smile",
+    "text": "Tap to fire the rope at the nearest anchor, then ride the arc. Tap again to let go.",
+    "pause": true,
+    "next": "npc_intro_03"
+  },
+  {
+    "id": "npc_intro_03",
+    "speaker": "Wren",
+    "portrait": "wren_neutral",
+    "text": "Practice the rhythm here. The next chamber will not be so forgiving.",
+    "pause": true,
+    "next": ""
+  }
+]

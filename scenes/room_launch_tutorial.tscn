@@ -1,0 +1,84 @@
+[gd_scene load_steps=13 format=3 uid="uid://b1cidlaunchtut01"]
+
+[ext_resource type="Script" path="res://scripts/rooms/room_launch_tutorial.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/systems/camera_system.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scripts/systems/launch_system.gd" id="4_launch"]
+[ext_resource type="Script" path="res://scripts/systems/render_system.gd" id="5_render"]
+[ext_resource type="Script" path="res://scripts/rooms/hazard.gd" id="6_hazard"]
+[ext_resource type="Script" path="res://scripts/rooms/checkpoint.gd" id="7_checkpoint"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(8, 180)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(40, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(16, 24)
+
+[node name="RoomLaunchTutorial" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Entry" type="Marker2D" parent="."]
+position = Vector2(40, 120)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(160, 172)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(4, 90)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(316, 90)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(40, 120)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("2_player")
+
+[node name="PlayerShape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(40, 120)
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="LaunchSystem" type="Node2D" parent="."]
+script = ExtResource("4_launch")
+
+[node name="RenderSystem" type="Node" parent="."]
+script = ExtResource("5_render")
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(120, 150)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_checkpoint")
+
+[node name="CheckpointShape" type="CollisionShape2D" parent="Checkpoint"]
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="Hazard" type="Area2D" parent="."]
+position = Vector2(240, 166)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("6_hazard")
+
+[node name="HazardShape" type="CollisionShape2D" parent="Hazard"]
+shape = SubResource("RectangleShape2D_hazard")

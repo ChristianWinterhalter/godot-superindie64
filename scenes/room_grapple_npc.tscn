@@ -1,0 +1,107 @@
+[gd_scene load_steps=14 format=3 uid="uid://b2cidgrapplenpc01"]
+
+[ext_resource type="Script" path="res://scripts/rooms/room_grapple_npc.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/systems/camera_system.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scripts/systems/grapple_system.gd" id="4_grapple"]
+[ext_resource type="Script" path="res://scripts/systems/interaction_system.gd" id="5_interaction"]
+[ext_resource type="Script" path="res://scripts/systems/dialogue_system.gd" id="6_dialogue"]
+[ext_resource type="Script" path="res://scripts/systems/render_system.gd" id="7_render"]
+[ext_resource type="Script" path="res://scripts/rooms/npc.gd" id="8_npc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(8, 180)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grapple"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(12, 24)
+
+[node name="RoomGrappleNpc" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Entry" type="Marker2D" parent="."]
+position = Vector2(40, 120)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(160, 172)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(4, 90)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Ground"]
+position = Vector2(316, 90)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(40, 120)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("2_player")
+
+[node name="PlayerShape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(40, 120)
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="GrappleSystem" type="Node2D" parent="."]
+script = ExtResource("4_grapple")
+
+[node name="InteractionSystem" type="Node2D" parent="."]
+script = ExtResource("5_interaction")
+
+[node name="DialogueSystem" type="CanvasLayer" parent="."]
+script = ExtResource("6_dialogue")
+
+[node name="RenderSystem" type="Node" parent="."]
+script = ExtResource("7_render")
+
+[node name="GrapplePointA" type="Area2D" parent="." groups=["grappleable"]]
+position = Vector2(120, 60)
+collision_layer = 4
+collision_mask = 0
+
+[node name="GrapplePointAShape" type="CollisionShape2D" parent="GrapplePointA"]
+shape = SubResource("CircleShape2D_grapple")
+
+[node name="GrapplePointB" type="Area2D" parent="." groups=["grappleable"]]
+position = Vector2(200, 50)
+collision_layer = 4
+collision_mask = 0
+
+[node name="GrapplePointBShape" type="CollisionShape2D" parent="GrapplePointB"]
+shape = SubResource("CircleShape2D_grapple")
+
+[node name="GrapplePointC" type="Area2D" parent="." groups=["grappleable"]]
+position = Vector2(280, 70)
+collision_layer = 4
+collision_mask = 0
+
+[node name="GrapplePointCShape" type="CollisionShape2D" parent="GrapplePointC"]
+shape = SubResource("CircleShape2D_grapple")
+
+[node name="Npc" type="Area2D" parent="." groups=["interactable", "npc"]]
+position = Vector2(290, 150)
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("8_npc")
+dialogue_id = "npc_intro_01"
+
+[node name="NpcShape" type="CollisionShape2D" parent="Npc"]
+shape = SubResource("RectangleShape2D_npc")
